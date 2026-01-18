@@ -7,6 +7,12 @@
   packages = [
     pkgs.zulu17
     pkgs.maven
+    pkgs.xorg.libX11
+    pkgs.xorg.libXext
+    pkgs.xorg.libXrender
+    pkgs.xorg.libXtst
+    pkgs.xorg.libXi
+    pkgs.dejavu_fonts
   ];
   # Sets environment variables in the workspace
   env = {};
