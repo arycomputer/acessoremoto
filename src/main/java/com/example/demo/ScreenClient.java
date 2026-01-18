@@ -44,8 +44,10 @@ public class ScreenClient {
             JPanel buttonPanel = new JPanel(new FlowLayout());
             JButton sendFileButton = new JButton("Enviar Arquivo");
             JButton downloadFileButton = new JButton("Baixar Arquivo");
+            JButton changePasswordButton = new JButton("Alterar Senha");
             buttonPanel.add(sendFileButton);
             buttonPanel.add(downloadFileButton);
+            buttonPanel.add(changePasswordButton);
 
             frame.setLayout(new BorderLayout());
             frame.add(imageLabel, BorderLayout.CENTER);
@@ -57,6 +59,7 @@ public class ScreenClient {
 
             addSendFileAction(frame, sendFileButton);
             addDownloadFileAction(frame, downloadFileButton);
+            addChangePasswordAction(frame, changePasswordButton, oos);
 
             setupEventListeners(frame, imageLabel, oos);
 
@@ -112,6 +115,16 @@ public class ScreenClient {
                     })).start();
                 }
             })).start();
+        });
+    }
+    
+    private static void addChangePasswordAction(JFrame frame, JButton changePasswordButton, ObjectOutputStream oos) {
+        changePasswordButton.addActionListener(e -> {
+            String newPassword = JOptionPane.showInputDialog(frame, "Digite a nova senha:", "Alterar Senha", JOptionPane.PLAIN_MESSAGE);
+            if (newPassword != null && !newPassword.trim().isEmpty()) {
+                sendCommand(oos, "CHANGE_PASSWORD," + newPassword);
+                JOptionPane.showMessageDialog(frame, "A senha foi enviada para alteração no servidor.");
+            }
         });
     }
 

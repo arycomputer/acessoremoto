@@ -1,23 +1,23 @@
 #!/bin/bash
-# This script compiles and runs the ScreenServer.
-
-# Set a default password if the environment variable is not set.
-# For a more secure setup, please set the REMOTE_ACCESS_PASSWORD environment variable before running this script.
-# Example: export REMOTE_ACCESS_PASSWORD="your_super_secret_password"
-if [ -z "$REMOTE_ACCESS_PASSWORD" ]; then
-  export REMOTE_ACCESS_PASSWORD="password"
-  echo "Warning: Using default password 'password'. It is recommended to set a secure REMOTE_ACCESS_PASSWORD environment variable."
-fi
+# Este script compila e executa a GUI do ScreenServer.
 
 mkdir -p out
 
-echo "Compiling server files..."
-javac -d out -sourcepath src/main/java src/main/java/com/example/demo/ScreenServer.java
+echo "Compilando arquivos do servidor..."
+
+# Encontre todos os arquivos .java no diretório src
+find src -name "*.java" > sources.txt
+
+# Compile todos os arquivos .java encontrados
+javac -d out @sources.txt
 
 if [ $? -ne 0 ]; then
-  echo "Compilation failed. Please check for errors."
+  echo "A compilação falhou. Por favor, verifique os erros."
+  rm sources.txt
   exit 1
 fi
 
-echo "Starting server..."
-java -cp out com.example.demo.ScreenServer
+rm sources.txt
+
+echo "Iniciando a GUI do servidor..."
+java -cp out com.example.demo.ScreenServerGUI

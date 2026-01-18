@@ -48,6 +48,11 @@ public class CommandReceiverThread extends Thread {
                                     new java.awt.datatransfer.StringSelection(decodedText), null);
                         }
                         break;
+                    case "CHANGE_PASSWORD":
+                        if (parts.length > 1) {
+                            PasswordManager.setPassword(parts[1]);
+                        }
+                        break;
                 }
             }
         } catch (IOException | ClassNotFoundException e) {
